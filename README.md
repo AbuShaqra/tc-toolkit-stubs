@@ -21,6 +21,25 @@ view also shows a pack's definitions for a library your machine has no local dat
 - `tcToolkit.tests.libraryStubs`: `download` (default) or `off`.
 - `tcToolkit.tests.libraryStubsFolder`: a folder of your own `.stlib` files to use instead.
 
+## For AI agents (planned)
+
+TC Toolkit's MCP server will get a set of library tools that read these same cached packs, so a coding agent such as
+Claude Code or Copilot can look up vendor libraries while it writes PLC code. They work offline and are free.
+
+- `list_libraries`: the libraries, filtered by category or keyword, each with a one-line description and its
+  dependencies.
+- `find_library_symbol`: which library declares a block, type, interface or global, and in which folder (DUT,
+  GVL, ITF or POU).
+- `get_library`: a library's description and its contents grouped by folder.
+- `get_library_symbol`: one symbol's full declaration, with its inputs, outputs, types and defaults, and a link to
+  the vendor's public documentation.
+- `suggest_libraries`: libraries ranked for a task such as "read a drive parameter over SoE", each marked as
+  already referenced by your `.plcproj` or still to be added in XAE's Library Manager.
+
+Every answer says it comes from a stub: the declaration only, with no behaviour. The descriptions and one-line
+summaries are written in our own words. For a pack, they will come in a `<Library>.docs.json` file published next to
+its `.stlib`. This is on the TC Toolkit roadmap as R24 and is not released yet.
+
 ## What a release holds
 
 | File | What it is |
@@ -28,6 +47,7 @@ view also shows a pack's definitions for a library your machine has no local dat
 | `index.json` | The pack index (format 1): `packVersion`, and for each library its `file`, `sha256`, the other packs it depends on, and the `.stlib` format |
 | `<Library>.stlib` | The compiled stub library |
 | `<Library>.pack.json` | The pack's vendor record |
+| `<Library>.docs.json` | *Planned (R24):* the library's description and, for each symbol, its folder, declaration, one-line summary and documentation link, for the MCP library tools |
 | `NOTICE.md` | The notice below |
 
 Releases are built and published by CI. This repository holds no source.
