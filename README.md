@@ -1,6 +1,6 @@
 # TC Toolkit library stub packs
 
-Compile-only stub libraries for unit tests in [TC Toolkit](https://github.com/AbuShaqra/TC_PLC_Toolkit), the VS Code
+Compile-only stub libraries for unit tests in [TC Toolkit](https://github.com/AbuShaqra/tc-toolkit), the VS Code
 extension for Beckhoff TwinCAT 3 PLC projects.
 
 A unit test of PLC code that calls a vendor library block (`MC_Power`, `AXIS_REF`, `TON` …) does not compile on a
