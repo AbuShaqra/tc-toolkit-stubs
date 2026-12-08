@@ -3,8 +3,7 @@
 Compile-only stub libraries for unit tests in [TC Toolkit](https://github.com/AbuShaqra/tc-toolkit), the VS Code
 extension for Beckhoff TwinCAT 3 PLC projects.
 
-This repository holds the **TwinCAT 3** packs only (`index.json` says `"platform": "twincat3"`). Stubs for
-other platforms, such as CODESYS, are published separately and never mixed into these releases.
+These packs are for **TwinCAT 3** (`index.json` says `"platform": "twincat3"`).
 
 A unit test of PLC code that calls a vendor library block (`MC_Power`, `AXIS_REF`, `TON` …) does not compile on a
 PC without that library's declarations. Each pack here is one compiled `.stlib` per library: its types, function
