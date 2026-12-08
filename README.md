@@ -1,0 +1,47 @@
+# TC Toolkit library stub packs
+
+Compile-only stub libraries for unit tests in [TC Toolkit](https://github.com/AbuShaqra/TC_PLC_Toolkit), the VS Code
+extension for Beckhoff TwinCAT 3 PLC projects.
+
+A unit test of PLC code that calls a vendor library block (`MC_Power`, `AXIS_REF`, `TON` …) does not compile on a
+PC without that library's declarations. Each pack here is one compiled `.stlib` per library: its types, function
+blocks, functions and interfaces, with empty bodies. Blocks do nothing and outputs keep their initial values, so a
+test can call the code under test and check its own logic.
+
+## Using them
+
+You don't download anything by hand. TC Toolkit reads the libraries your `.plcproj` references, downloads the
+matching packs from the latest release here, checks each one against its SHA-256 and caches it in
+`~/.tc-toolkit/library-stubs`. It then passes the packs to the compiler for unit test runs. The **PLC Libraries**
+view also shows a pack's definitions for a library your machine has no local data for.
+
+- `tcToolkit.tests.libraryStubs`: `download` (default) or `off`.
+- `tcToolkit.tests.libraryStubsFolder`: a folder of your own `.stlib` files to use instead.
+
+## What a release holds
+
+| File | What it is |
+| --- | --- |
+| `index.json` | The pack index (format 1): `packVersion`, and for each library its `file`, `sha256`, the other packs it depends on, and the `.stlib` format |
+| `<Library>.stlib` | The compiled stub library |
+| `<Library>.pack.json` | The pack's vendor record |
+| `NOTICE.md` | The notice below |
+
+Releases are built and published by CI. This repository holds no source.
+
+## Limits
+
+- An input or output whose type a pack does not have is left out. A test that sets it fails to compile with a clear
+  error rather than running wrongly.
+- *Compile Project* in TC Toolkit does not use the packs. It keeps the exact declarations from the libraries
+  installed on your machine.
+
+## Notice
+
+These packs are original work by Albara Abu Shaqra. They are **not affiliated with, endorsed by or derived from
+Beckhoff Automation**. Library and block names such as `Tc2_MC2` or `MC_Power` match the vendor's public
+documentation only so that code written against those libraries compiles. No vendor library file, binary,
+source or documentation text was used. TwinCAT is a trademark of Beckhoff Automation GmbH & Co. KG.
+
+The packs are **for unit tests on a PC only**. They do not control hardware and must never be used on a real
+controller or machine.
