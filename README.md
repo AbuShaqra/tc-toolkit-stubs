@@ -20,10 +20,11 @@ view also shows a pack's definitions for a library your machine has no local dat
 - `tcToolkit.tests.libraryStubs`: `download` (default) or `off`.
 - `tcToolkit.tests.libraryStubsFolder`: a folder of your own `.stlib` files to use instead.
 
-## For AI agents (planned)
+## For AI agents
 
-TC Toolkit's MCP server will get a set of library tools that read these same cached packs, so a coding agent such as
-Claude Code or Copilot can look up vendor libraries while it writes PLC code. They work offline and are free.
+TC Toolkit's MCP server has a set of library tools that read these same packs, so a coding agent such as Claude Code
+or Copilot can look up vendor libraries while it writes PLC code. They work offline once a pack is cached and are
+free.
 
 - `list_libraries`: the libraries, filtered by category or keyword, each with a one-line description and its
   dependencies.
@@ -36,17 +37,17 @@ Claude Code or Copilot can look up vendor libraries while it writes PLC code. Th
   already referenced by your `.plcproj` or still to be added in XAE's Library Manager.
 
 Every answer says it comes from a stub: the declaration only, with no behaviour. The descriptions and one-line
-summaries are written in our own words. For a pack, they will come in a `<Library>.docs.json` file published next to
-its `.stlib`. This is on the TC Toolkit roadmap as R24 and is not released yet.
+summaries are written in our own words. For a pack, they come in its `<Library>.docs.json`, published next to its
+`.stlib`.
 
 ## What a release holds
 
 | File | What it is |
 | --- | --- |
-| `index.json` | The pack index (format 1): `packVersion`, and for each library its `file`, `sha256`, the other packs it depends on, and the `.stlib` format |
+| `index.json` | The pack index (format 1): `packVersion`, and for each library its `file`, `sha256`, the other packs it depends on, the `.stlib` format, its category, and its docs file |
 | `<Library>.stlib` | The compiled stub library |
 | `<Library>.pack.json` | The pack's vendor record |
-| `<Library>.docs.json` | *Planned (R24):* the library's description and, for each symbol, its folder, declaration, one-line summary and documentation link, for the MCP library tools |
+| `<Library>.docs.json` | The library's description and, for each symbol the pack declares (a block, type, interface, global, method or property), its folder, kind, one-line summary, exact declaration and public documentation link, for the MCP library tools |
 | `NOTICE.md` | The notice below |
 
 Releases are built and published by CI. This repository holds no source.
