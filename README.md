@@ -61,10 +61,13 @@ Releases are built and published by CI. This repository holds no source.
 
 ## Notice
 
-These packs are original work by Albara Abu Shaqra. They are **not affiliated with, endorsed by or derived from
-Beckhoff Automation**. Library and block names such as `Tc2_MC2` or `MC_Power` match the vendor's public
-documentation only so that code written against those libraries compiles. No vendor library file, binary,
-source or documentation text was used. TwinCAT is a trademark of Beckhoff Automation GmbH & Co. KG.
+These packs are made by Albara Abu Shaqra. They are **not affiliated with or endorsed by Beckhoff Automation**. TwinCAT
+is a trademark of Beckhoff Automation GmbH & Co. KG.
+
+The names, types, parameters and default values in them match the vendor's libraries, so that code written against
+those libraries compiles. They come from the vendor's public online documentation and, since version 0.5.0, also
+from declarations read from installed copies of the libraries. The packs hold declarations only: every function
+block, function and method has an empty body.
 
 The packs are **for unit tests on a PC only**. They do not control hardware and must never be used on a real
 controller or machine.
